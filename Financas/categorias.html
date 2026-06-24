@@ -1,0 +1,88 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Categorias | Controle Financeiro Pessoal</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/money-icon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand-block">
+        <img class="app-icon" src="./assets/money-icon.svg" alt="" aria-hidden="true" />
+        <div>
+          <p class="eyebrow">Financas pessoais</p>
+          <h1>Categorias</h1>
+        </div>
+      </div>
+      <nav class="header-actions" aria-label="Navegacao principal">
+        <a class="header-link" href="./index.html">Lancamentos</a>
+        <a class="header-link" href="./relatorios.html">Relatorios</a>
+      </nav>
+    </header>
+
+    <main class="app-layout">
+      <section class="panel categories-panel" aria-labelledby="categories-title">
+        <div class="section-header">
+          <h2 id="categories-title">Gerenciar categorias</h2>
+        </div>
+
+        <form id="categoria-form" class="category-form">
+          <input type="hidden" name="id" />
+
+          <label>
+            Nome
+            <input name="nome" type="text" placeholder="Academia" required />
+          </label>
+
+          <label>
+            Tipo
+            <select name="tipo" required>
+              <option value="">Selecione</option>
+              <option value="receita">Receita</option>
+              <option value="despesa">Despesa</option>
+              <option value="investimento">Investimento</option>
+            </select>
+          </label>
+
+          <div class="category-actions">
+            <button id="categoria-submit" type="submit" class="primary-button">Adicionar</button>
+            <button id="cancelar-edicao-categoria" type="button" class="secondary-button hidden">Cancelar</button>
+          </div>
+
+          <p id="mensagem-categoria" class="feedback" role="alert" aria-live="polite"></p>
+        </form>
+
+        <div class="category-toolbar">
+          <label>
+            Filtrar por tipo
+            <select id="filtro-categoria">
+              <option value="">Todos</option>
+              <option value="receita">Receita</option>
+              <option value="despesa">Despesa</option>
+              <option value="investimento">Investimento</option>
+            </select>
+          </label>
+        </div>
+
+        <div class="table-wrapper compact-table">
+          <table>
+            <thead>
+              <tr>
+                <th>Tipo</th>
+                <th>Nome</th>
+                <th>Padrao</th>
+                <th class="actions-column">Acoes</th>
+              </tr>
+            </thead>
+            <tbody id="categorias-tbody"></tbody>
+          </table>
+        </div>
+        <p id="categorias-vazias" class="empty-state">Nenhuma categoria cadastrada.</p>
+      </section>
+    </main>
+
+    <script type="module" src="./src/presentation/categorias.js"></script>
+  </body>
+</html>

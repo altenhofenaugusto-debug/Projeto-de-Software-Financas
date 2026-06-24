@@ -1,0 +1,145 @@
+<!doctype html>
+<html lang="pt-BR">
+    <head>
+        <meta charset="UTF-8" />
+        <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+        <title>Controle Financeiro Pessoal</title>
+        <link rel="icon" type="image/svg+xml" href="./assets/money-icon.svg" />
+        <link rel="stylesheet" href="./styles.css" />
+    </head>
+    <body>
+        <header class="app-header">
+            <div class="brand-block">
+                <img
+                    class="app-icon"
+                    src="./assets/money-icon.svg"
+                    alt=""
+                    aria-hidden="true" />
+                <div>
+                    <p class="eyebrow">Financas pessoais</p>
+                    <h1>Controle Financeiro Pessoal</h1>
+                </div>
+            </div>
+            <nav class="header-actions" aria-label="Navegacao principal">
+                <a class="header-link" href="./categorias.html">Categorias</a>
+                <a class="header-link" href="./relatorios.html">Relatorios</a>
+            </nav>
+        </header>
+
+        <main class="app-layout">
+            <section class="panel form-panel" aria-labelledby="form-title">
+                <h2 id="form-title">Novo lancamento</h2>
+
+                <form id="lancamento-form" class="entry-form">
+                    <label>
+                        Tipo
+                        <select name="tipo" required>
+                            <option value="">Selecione</option>
+                            <option value="receita">Receita</option>
+                            <option value="despesa">Despesa</option>
+                            <option value="investimento">Investimento</option>
+                        </select>
+                    </label>
+
+                    <label class="field-with-help">
+                        Categoria
+                        <select
+                            id="categoria-lancamento"
+                            name="categoriaId"
+                            required
+                            disabled>
+                            <option value="">Selecione o tipo primeiro</option>
+                        </select>
+                        <span id="categoria-ajuda" class="field-help"></span>
+                    </label>
+
+                    <label>
+                        Descricao
+                        <input
+                            name="descricao"
+                            type="text"
+                            placeholder="Mercado"
+                            required />
+                    </label>
+
+                    <label>
+                        Valor
+                        <input
+                            name="valor"
+                            type="number"
+                            min="0.01"
+                            step="0.01"
+                            placeholder="250.00"
+                            required />
+                    </label>
+
+                    <label>
+                        Data
+                        <input name="data" type="date" required />
+                    </label>
+
+                    <button type="submit" class="primary-button">Salvar</button>
+                    <p
+                        id="mensagem-feedback"
+                        class="feedback"
+                        role="alert"
+                        aria-live="polite"></p>
+                </form>
+            </section>
+
+            <section
+                class="panel summary-panel"
+                aria-labelledby="summary-title">
+                <h2 id="summary-title">Resumo financeiro</h2>
+                <div class="summary-grid">
+                    <article class="summary-card balance-card">
+                        <span>Saldo geral</span>
+                        <strong id="saldo-geral">R$ 0,00</strong>
+                    </article>
+                    <article class="summary-card income-card">
+                        <span>Receitas</span>
+                        <strong id="total-receitas">R$ 0,00</strong>
+                    </article>
+                    <article class="summary-card expense-card">
+                        <span>Despesas</span>
+                        <strong id="total-despesas">R$ 0,00</strong>
+                    </article>
+                    <article class="summary-card investment-card">
+                        <span>Investimentos</span>
+                        <strong id="total-investimentos">R$ 0,00</strong>
+                    </article>
+                </div>
+            </section>
+
+            <section
+                class="panel entries-panel"
+                aria-labelledby="entries-title">
+                <div class="section-header">
+                    <h2 id="entries-title">Lancamentos cadastrados</h2>
+                </div>
+
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Tipo</th>
+                                <th>Descricao</th>
+                                <th>Valor</th>
+                                <th>Categoria</th>
+                                <th>Data</th>
+                                <th class="actions-column">Acao</th>
+                            </tr>
+                        </thead>
+                        <tbody id="lancamentos-tbody"></tbody>
+                    </table>
+                </div>
+                <p id="lista-vazia" class="empty-state">
+                    Nenhum lancamento cadastrado.
+                </p>
+            </section>
+
+        </main>
+
+        <script type="module" src="./src/presentation/app.js"></script>
+    </body>
+</html>

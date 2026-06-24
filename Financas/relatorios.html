@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Relatorios | Controle Financeiro Pessoal</title>
+    <link rel="icon" type="image/svg+xml" href="./assets/money-icon.svg" />
+    <link rel="stylesheet" href="./styles.css" />
+  </head>
+  <body>
+    <header class="app-header">
+      <div class="brand-block">
+        <img class="app-icon" src="./assets/money-icon.svg" alt="" aria-hidden="true" />
+        <div>
+          <p class="eyebrow">Financas pessoais</p>
+          <h1>Relatorios Financeiros</h1>
+        </div>
+      </div>
+      <nav class="header-actions" aria-label="Navegacao principal">
+        <a class="header-link" href="./index.html">Lancamentos</a>
+        <a class="header-link" href="./categorias.html">Categorias</a>
+      </nav>
+    </header>
+
+    <main class="app-layout reports-layout">
+      <section class="panel" aria-labelledby="report-summary-title">
+        <div class="section-header">
+          <h2 id="report-summary-title">Resumo geral</h2>
+        </div>
+        <div class="report-summary-grid">
+          <article class="summary-card income-card">
+            <span>Total de receitas</span>
+            <strong id="relatorio-total-receitas">R$ 0,00</strong>
+          </article>
+          <article class="summary-card expense-card">
+            <span>Total de despesas</span>
+            <strong id="relatorio-total-despesas">R$ 0,00</strong>
+          </article>
+          <article class="summary-card investment-card">
+            <span>Total de investimentos</span>
+            <strong id="relatorio-total-investimentos">R$ 0,00</strong>
+          </article>
+          <article class="summary-card income-card">
+            <span>Dinheiro que entrou</span>
+            <strong id="relatorio-dinheiro-entrou">R$ 0,00</strong>
+          </article>
+          <article class="summary-card expense-card">
+            <span>Dinheiro que saiu</span>
+            <strong id="relatorio-dinheiro-saiu">R$ 0,00</strong>
+          </article>
+          <article class="summary-card balance-card">
+            <span>Saldo final</span>
+            <strong id="relatorio-saldo-final">R$ 0,00</strong>
+          </article>
+          <article class="summary-card balance-card">
+            <span>Situacao</span>
+            <strong id="relatorio-situacao">Neutro</strong>
+          </article>
+        </div>
+      </section>
+
+      <section class="panel" aria-labelledby="general-chart-title">
+        <h2 id="general-chart-title">Grafico geral</h2>
+        <div id="grafico-geral" class="bar-chart"></div>
+        <article class="analysis-card">
+          <h3>Analise geral</h3>
+          <p id="analise-geral">Cadastre lancamentos para visualizar os relatorios.</p>
+        </article>
+      </section>
+
+      <section class="report-type-grid" aria-label="Relatorios por tipo">
+        <article class="panel report-type-card" data-report-type="receita">
+          <h2>Receitas</h2>
+          <div id="grafico-receitas" class="bar-chart category-chart"></div>
+          <div class="report-type-summary">
+            <p>Total: <strong id="total-receitas-relatorio">R$ 0,00</strong></p>
+            <p>Maior categoria: <strong id="maior-receita">Sem dados</strong></p>
+          </div>
+          <p id="descricao-receitas" class="report-description">
+            Nenhuma receita cadastrada para gerar o relatorio.
+          </p>
+        </article>
+
+        <article class="panel report-type-card" data-report-type="despesa">
+          <h2>Despesas</h2>
+          <div id="grafico-despesas" class="bar-chart category-chart"></div>
+          <div class="report-type-summary">
+            <p>Total: <strong id="total-despesas-relatorio">R$ 0,00</strong></p>
+            <p>Maior categoria: <strong id="maior-despesa">Sem dados</strong></p>
+          </div>
+          <p id="descricao-despesas" class="report-description">
+            Nenhuma despesa cadastrada para gerar o relatorio.
+          </p>
+        </article>
+
+        <article class="panel report-type-card" data-report-type="investimento">
+          <h2>Investimentos</h2>
+          <div id="grafico-investimentos" class="bar-chart category-chart"></div>
+          <div class="report-type-summary">
+            <p>Total: <strong id="total-investimentos-relatorio">R$ 0,00</strong></p>
+            <p>Maior categoria: <strong id="maior-investimento">Sem dados</strong></p>
+          </div>
+          <p id="descricao-investimentos" class="report-description">
+            Nenhum investimento cadastrado para gerar o relatorio.
+          </p>
+        </article>
+      </section>
+    </main>
+
+    <script type="module" src="./src/presentation/relatorios.js"></script>
+  </body>
+</html>
